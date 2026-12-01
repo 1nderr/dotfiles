@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+set -u
+
+DEST=/run/media/indervir/NVME
+
+echo "Mounting NVME drive"
+if ! mountpoint -q "$DEST"; then
+  udisksctl mount -b /dev/disk/by-label/NVME || {
+    echo "couldn't mount NVME"
+    exit 1
+  }
+fi
+
+echo "Syncing books"
+rclone sync ~/books/ "$DEST/books/"
+
+echo "Syncing roms"
+rclone sync ~/games/roms/ "$DEST/roms/"
+
+echo "Syncing gdrive"
+rclone sync ~/gdrive/ "$DEST/gdrive/"
+
+echo "Pulling repos from GitHub"
+(cd "$DEST/repos" && gpla)
+
+echo "Pushing calibre metadata to GitHub"
+(
+  cd ~/repos/documents/books/ &&
+    cp ~/books/metadata.db . &&
+    git add metadata.db &&
+    git commit -m "Update calibre metadata" &&
+    git push
+)
+
+echo "Done"
