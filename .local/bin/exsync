@@ -20,16 +20,17 @@ rclone sync ~/games/roms/ "$DEST/roms/"
 echo "Syncing gdrive"
 rclone sync ~/gdrive/ "$DEST/gdrive/"
 
-echo "Pulling repos from GitHub"
-(cd "$DEST/repos" && gpla)
-
 echo "Pushing calibre metadata to GitHub"
 (
   cd ~/repos/documents/books/ &&
-    cp ~/books/metadata.db . &&
+    git pull &&
+    \cp ~/books/metadata.db . &&
     git add metadata.db &&
     git commit -m "Update calibre metadata" &&
     git push
 )
+
+echo "Pulling repos from GitHub"
+(cd "$DEST/repos" && gpla)
 
 echo "Done"
