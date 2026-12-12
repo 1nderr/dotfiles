@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 set -u
 
-DEST=/run/media/indervir/NVME
+DEST=/run/media/indervir/nvme
 
-echo "Mounting NVME drive"
+echo "Mounting nvme drive"
 if ! mountpoint -q "$DEST"; then
-  udisksctl mount -b /dev/disk/by-label/NVME || {
-    echo "couldn't mount NVME"
+  udisksctl mount -b /dev/disk/by-label/nvme || {
+    echo "couldn't mount nvme"
     exit 1
   }
 fi
